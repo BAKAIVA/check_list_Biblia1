@@ -1,0 +1,8 @@
+{
+ "appId": "com.biblia.marcapagina",
+ "appName": "Bíblia",
+ "webDir": "www",
+ "android": {
+  "adjustMarginsForEdgeToEdge": "force"
+ }
+}

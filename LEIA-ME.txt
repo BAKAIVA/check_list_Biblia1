@@ -1,0 +1,11 @@
+APK OFFLINE INDEPENDENTE (a pagina fica DENTRO do app)
+
+1) Crie conta gratis em github.com e um repositorio novo (New repository).
+2) No repositorio: Add file > Upload files. Arraste TUDO desta pasta
+   (www, assets, .github, package.json, capacitor.config.json, .gitignore).
+   Se a pasta .github nao subir, use Add file > Create new file, digite
+   .github/workflows/build.yml e cole o conteudo do arquivo.
+3) Clique em Commit changes.
+4) Aba Actions > workflow "Gerar APK" roda sozinho (uns 4-6 min).
+5) Quando ficar verde, abra a execucao e baixe "Biblia-APK" (Artifacts).
+6) Extraia o zip e instale o app-debug.apk no celular.

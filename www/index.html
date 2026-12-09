@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Leitura da Bíblia</title>
+<meta name="theme-color" content="#8b5e34">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light;--bg:#faf7f2;--card:#fff;--tx:#2b2420;--mut:#7a6f66;--ac:#8b5e34;--ok:#3f8f5b;--bd:#e6ddd0;--okbg:#e3f3e8;--trk:#ece4d8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#1c1814;--card:#262019;--tx:#f0e8dd;--mut:#a89c8f;--ac:#d9a066;--ok:#6cc08b;--bd:#3a3128;--okbg:#27412f;--trk:#383027}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#1c1814;--card:#262019;--tx:#f0e8dd;--mut:#a89c8f;--ac:#d9a066;--ok:#6cc08b;--bd:#3a3128;--okbg:#27412f;--trk:#383027}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:Georgia,"Times New Roman",serif;line-height:1.4}
+main{max-width:640px;margin:0 auto;padding:16px 14px 40px}
+h1{font-size:24px;margin:4px 0 2px}
+.sub{color:var(--mut);font-size:14px;margin:0 0 14px;font-family:system-ui,sans-serif}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:12px}
+.big{display:flex;align-items:baseline;gap:10px}
+.big b{font-size:40px;color:var(--ac)}
+.big span{color:var(--mut);font-family:system-ui,sans-serif;font-size:14px}
+.bar{height:8px;background:var(--trk);border-radius:99px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:var(--ok);border-radius:99px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;font-family:system-ui,sans-serif;font-size:13px;color:var(--mut)}
+.two b{color:var(--tx)}
+.cont{display:flex;align-items:center;justify-content:space-between;gap:10px;font-family:system-ui,sans-serif;font-size:14px}
+button{font:inherit;cursor:pointer;color:inherit}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:9px 14px;font-family:system-ui,sans-serif;font-size:14px}
+.btn.alt{background:transparent;color:var(--ac);border:1px solid var(--ac)}
+.tabs{display:flex;gap:6px;margin:6px 0 10px;font-family:system-ui,sans-serif}
+.tabs button{flex:1;padding:9px 4px;border-radius:10px;border:1px solid var(--bd);background:var(--card);font-size:14px}
+.tabs button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+input[type=search]{width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font-size:16px;margin-bottom:10px;font-family:system-ui,sans-serif}
+.bk{background:var(--card);border:1px solid var(--bd);border-radius:12px;margin-bottom:8px;overflow:hidden}
+.bk.done{background:var(--okbg)}
+.hd{width:100%;background:none;border:0;text-align:left;padding:12px 14px;display:block}
+.hd .r{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.hd .n{font-size:17px}
+.hd .c{font-family:system-ui,sans-serif;font-size:13px;color:var(--mut);white-space:nowrap}
+.body{padding:0 14px 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:6px}
+.ch{height:44px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);font-family:system-ui,sans-serif;font-size:15px}
+.ch.on{background:var(--ok);border-color:var(--ok);color:#fff;font-weight:600}
+.ch.last{outline:2px solid var(--ac);outline-offset:1px}
+.acts{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.bak textarea{width:100%;min-height:70px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);padding:8px;font-size:13px;font-family:ui-monospace,monospace}
+.bak p,.msg{font-family:system-ui,sans-serif;font-size:13px;color:var(--mut);margin:6px 0}
+.msg{color:var(--ok);min-height:18px}
+h2{font-size:16px;margin:0 0 6px}
+</style>
+</head>
+<body>
+<main>
+<h1>📖 Leitura da Bíblia</h1>
+<p class="sub">Marque cada capítulo que você já leu. O progresso fica salvo neste aparelho.</p>
+<div id="top"></div>
+<div class="tabs" id="tabs">
+<button data-t="all" class="on">Todos</button><button data-t="AT">Antigo T.</button><button data-t="NT">Novo T.</button>
+</div>
+<input type="search" id="q" placeholder="Buscar livro…" aria-label="Buscar livro">
+<div id="list"></div>
+<div class="card bak">
+<h2>Backup</h2>
+<p>Os dados ficam no navegador deste aparelho. Se você limpar os dados do navegador, eles somem. Gere um código, guarde em um lugar seguro (notas, WhatsApp) e cole aqui para restaurar.</p>
+<textarea id="code" placeholder="Código de backup" spellcheck="false"></textarea>
+<div class="acts"><button class="btn" id="gen">Gerar código</button><button class="btn alt" id="rest">Restaurar</button></div>
+<div class="msg" id="msg"></div>
+</div>
+</main>
+<script>
+const B=[["Gênesis",50,"AT"],["Êxodo",40,"AT"],["Levítico",27,"AT"],["Números",36,"AT"],["Deuteronômio",34,"AT"],["Josué",24,"AT"],["Juízes",21,"AT"],["Rute",4,"AT"],["1 Samuel",31,"AT"],["2 Samuel",24,"AT"],["1 Reis",22,"AT"],["2 Reis",25,"AT"],["1 Crônicas",29,"AT"],["2 Crônicas",36,"AT"],["Esdras",10,"AT"],["Neemias",13,"AT"],["Ester",10,"AT"],["Jó",42,"AT"],["Salmos",150,"AT"],["Provérbios",31,"AT"],["Eclesiastes",12,"AT"],["Cantares",8,"AT"],["Isaías",66,"AT"],["Jeremias",52,"AT"],["Lamentações",5,"AT"],["Ezequiel",48,"AT"],["Daniel",12,"AT"],["Oseias",14,"AT"],["Joel",3,"AT"],["Amós",9,"AT"],["Obadias",1,"AT"],["Jonas",4,"AT"],["Miqueias",7,"AT"],["Naum",3,"AT"],["Habacuque",3,"AT"],["Sofonias",3,"AT"],["Ageu",2,"AT"],["Zacarias",14,"AT"],["Malaquias",4,"AT"],["Mateus",28,"NT"],["Marcos",16,"NT"],["Lucas",24,"NT"],["João",21,"NT"],["Atos",28,"NT"],["Romanos",16,"NT"],["1 Coríntios",16,"NT"],["2 Coríntios",13,"NT"],["Gálatas",6,"NT"],["Efésios",6,"NT"],["Filipenses",4,"NT"],["Colossenses",4,"NT"],["1 Tessalonicenses",5,"NT"],["2 Tessalonicenses",3,"NT"],["1 Timóteo",6,"NT"],["2 Timóteo",4,"NT"],["Tito",3,"NT"],["Filemom",1,"NT"],["Hebreus",13,"NT"],["Tiago",5,"NT"],["1 Pedro",5,"NT"],["2 Pedro",3,"NT"],["1 João",5,"NT"],["2 João",1,"NT"],["3 João",1,"NT"],["Judas",1,"NT"],["Apocalipse",22,"NT"]];
+let S,last=null,tab="all",term="",open=-1,armed=-1,tmr;
+const $=id=>document.getElementById(id);
+const fmt=n=>n.toLocaleString("pt-BR");
+const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+function fresh(){return B.map(b=>"0".repeat(b[1]))}
+function valid(a){return Array.isArray(a)&&a.length===B.length&&a.every((s,i)=>typeof s==="string"&&s.length===B[i][1]&&/^[01]+$/.test(s))}
+function load(){let s=null;try{s=JSON.parse(localStorage.getItem("bib_s"));last=JSON.parse(localStorage.getItem("bib_l"))}catch(e){}
+S=valid(s)?s:fresh();if(!last||typeof last.i!=="number")last=null}
+function save(){try{localStorage.setItem("bib_s",JSON.stringify(S));localStorage.setItem("bib_l",JSON.stringify(last))}catch(e){}}
+const cnt=i=>(S[i].match(/1/g)||[]).length;
+function stats(){let t=0,r=0,ta=0,ra=0,tn=0,rn=0,fin=0;B.forEach((b,i)=>{const c=cnt(i);t+=b[1];r+=c;if(c===b[1])fin++;if(b[2]==="AT"){ta+=b[1];ra+=c}else{tn+=b[1];rn+=c}});return{t,r,ta,ra,tn,rn,fin}}
+const pct=(a,b)=>b?Math.round(a/b*1000)/10:0;
+function renderTop(){const s=stats(),p=pct(s.r,s.t);
+let h=`<div class="card"><div class="big"><b>${String(p).replace(".",",")}%</b><span>${fmt(s.r)} de ${fmt(s.t)} capítulos</span></div><div class="bar"><i style="width:${p}%"></i></div>
+<div class="two"><div>Antigo Testamento<br><b>${String(pct(s.ra,s.ta)).replace(".",",")}%</b> · ${fmt(s.ra)}/${fmt(s.ta)}</div><div>Novo Testamento<br><b>${String(pct(s.rn,s.tn)).replace(".",",")}%</b> · ${fmt(s.rn)}/${fmt(s.tn)}</div></div>
+<div class="two"><div>Livros concluídos<br><b>${s.fin}</b> de 66</div><div>Faltam<br><b>${fmt(s.t-s.r)}</b> capítulos</div></div></div>`;
+if(last){h+=`<div class="card cont"><div>Última leitura<br><b>${B[last.i][0]} ${last.c+1}</b></div><button class="btn" data-go="${last.i}">Continuar</button></div>`}
+$("top").innerHTML=h}
+function renderList(){let h="";B.forEach((b,i)=>{
+if(tab!=="all"&&b[2]!==tab)return;if(term&&!norm(b[0]).includes(term))return;
+const c=cnt(i),p=pct(c,b[1]),done=c===b[1];
+h+=`<div class="bk${done?" done":""}" id="b${i}"><button class="hd" data-b="${i}"><div class="r"><span class="n">${done?"✓ ":""}${b[0]}</span><span class="c">${c}/${b[1]}</span></div><div class="bar"><i style="width:${p}%"></i></div></button>`;
+if(open===i){h+=`<div class="body"><div class="grid">`;
+for(let k=0;k<b[1];k++){const on=S[i][k]==="1",l=last&&last.i===i&&last.c===k;h+=`<button class="ch${on?" on":""}${l?" last":""}" data-i="${i}" data-c="${k}" aria-pressed="${on}">${k+1}</button>`}
+h+=`</div><div class="acts"><button class="btn alt" data-all="${i}">Marcar tudo</button><button class="btn alt" data-clr="${i}">${armed===i?"Toque de novo para limpar":"Limpar livro"}</button></div></div>`}
+h+=`</div>`});
+$("list").innerHTML=h||`<p class="sub">Nenhum livro encontrado.</p>`}
+function render(){renderTop();renderList()}
+function setCh(i,k,v){S[i]=S[i].slice(0,k)+(v?"1":"0")+S[i].slice(k+1)}
+document.addEventListener("click",e=>{
+const t=e.target.closest("button");if(!t)return;
+if(t.dataset.t){tab=t.dataset.t;document.querySelectorAll("#tabs button").forEach(x=>x.classList.toggle("on",x===t));open=-1;renderList();return}
+if(t.dataset.b!==undefined){const i=+t.dataset.b;open=open===i?-1:i;armed=-1;renderList();return}
+if(t.dataset.go!==undefined){const i=+t.dataset.go;tab="all";term="";$("q").value="";document.querySelectorAll("#tabs button").forEach(x=>x.classList.toggle("on",x.dataset.t==="all"));open=i;renderList();const el=$("b"+i);if(el)el.scrollIntoView({block:"start"});return}
+if(t.dataset.c!==undefined){const y=window.scrollY,i=+t.dataset.i,k=+t.dataset.c,on=S[i][k]==="1";setCh(i,k,!on);if(!on)last={i:i,c:k};save();render();window.scrollTo(0,y);return}
+if(t.dataset.all!==undefined){const i=+t.dataset.all;S[i]="1".repeat(B[i][1]);last={i:i,c:B[i][1]-1};save();render();return}
+if(t.dataset.clr!==undefined){const i=+t.dataset.clr;if(armed===i){S[i]="0".repeat(B[i][1]);if(last&&last.i===i)last=null;armed=-1;save();render()}else{armed=i;renderList();clearTimeout(tmr);tmr=setTimeout(()=>{armed=-1;renderList()},3000)}return}
+});
+$("q").addEventListener("input",e=>{term=norm(e.target.value.trim());renderList()});
+function say(m){$("msg").textContent=m}
+$("gen").addEventListener("click",()=>{const c=btoa(JSON.stringify({s:S,l:last}));const ta=$("code");ta.value=c;ta.focus();ta.select();
+let ok=false;try{ok=navigator.clipboard&&navigator.clipboard.writeText(c)}catch(e){}
+say("Código gerado. Copie e guarde em um lugar seguro.")});
+$("rest").addEventListener("click",()=>{try{const o=JSON.parse(atob($("code").value.trim()));if(!valid(o.s))throw 0;S=o.s;last=o.l&&typeof o.l.i==="number"?o.l:null;save();render();say("Backup restaurado com sucesso.")}catch(e){say("Código inválido. Confira se colou tudo.")}});
+load();render();
+</script>
+</body>
+</html>
